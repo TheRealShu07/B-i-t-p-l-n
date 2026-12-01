@@ -13,8 +13,8 @@ protected:
     string tenTram;
     string viTri;
     int namLapDat;
-    double giaDien; // VNĐ / kWh
-    double soGio;   // Số giờ vận hành
+    double giaDien; 
+    double soGio;   
 
 public:
     NguonDien();
@@ -33,10 +33,10 @@ public:
     void setTenTram(string ten);
     void setViTri(string vt);
 
-    virtual double tinhDoanhThu() const = 0; // Hàm thuần ảo
+    virtual double tinhDoanhThu() const = 0; 
 
     virtual void nhap();
     virtual void xuat() const;
 };
 
-#endif // NGUONDIEN_H
+#endif 
