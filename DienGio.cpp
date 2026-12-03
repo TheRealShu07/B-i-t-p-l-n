@@ -10,6 +10,8 @@ DienGio::DienGio(string ma, string ten, string vt, int nam, double gia, double g
 DienGio::DienGio(const DienGio& other)
     : NguonDien(other), soTuabin(other.soTuabin), congSuatTB(other.congSuatTB), hangTB(other.hangTB) {}
 
+DienGio::~DienGio(){}
+
 double DienGio::tinhDoanhThu() const {
     return soTuabin * congSuatTB * soGio * giaDien * 0.35;
 }
@@ -27,4 +29,8 @@ void DienGio::xuat() const {
          << " | CS 1 TB: " << congSuatTB << "kW"
          << " | Hang TB: " << hangTB
          << " | Doanh thu: " << fixed << setprecision(0) << tinhDoanhThu() << " VND";
+}
+
+string DienGio::getLoai() const{
+    return "DienGio";
 }

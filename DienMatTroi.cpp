@@ -3,16 +3,25 @@
 DienMatTroi::DienMatTroi() 
     : NguonDien(), congSuat(0.0), hieuSuat(0.0), dienTichPin(0.0) {}
 
-DienMatTroi::DienMatTroi(string ma, string ten, string vt, int nam, double gia, double gio,
-                         double cs, double hs, double dt)
-    : NguonDien(ma, ten, vt, nam, gia, gio), congSuat(cs), hieuSuat(hs), dienTichPin(dt) {}
+DienMatTroi::DienMatTroi(string ma, string ten, string vt, 
+                        int nam, double gia, double gio,
+                        float cs, double hs, double dt)
+    : NguonDien(ma, ten, vt, nam, gia, gio), 
+    congSuat(cs), 
+    hieuSuat(hs), 
+    dienTichPin(dt) {}
 
 DienMatTroi::DienMatTroi(const DienMatTroi& other)
-    : NguonDien(other), congSuat(other.congSuat), hieuSuat(other.hieuSuat), dienTichPin(other.dienTichPin) {}
+    : NguonDien(other), 
+    congSuat(other.congSuat), 
+    hieuSuat(other.hieuSuat), 
+    dienTichPin(other.dienTichPin) {}
 
 double DienMatTroi::tinhDoanhThu() const {
     return congSuat * soGio * giaDien * hieuSuat;
 }
+
+DienMatTroi::~DienMatTroi(){}
 
 void DienMatTroi::nhap() {
     NguonDien::nhap();
@@ -29,19 +38,25 @@ void DienMatTroi::xuat() const {
          << " | Doanh thu: " << fixed << setprecision(0) << tinhDoanhThu() << " VND";
 }
 
-bool DienMatTroi::operator==(const DienMatTroi& other) const {
-    return this->tinhDoanhThu() == other.tinhDoanhThu();
+string DienMatTroi::getLoai() const {
+    return "DienMatTroi";
 }
 
-bool DienMatTroi::operator!=(const DienMatTroi& other) const {
-    return !(*this == other);
+bool DienMatTroi::operator==(string maTram) const {
+    return this->maTram == maTram;
+}
+
+bool DienMatTroi::operator!=(string viTri) const {
+    return this->viTri != viTri;
 }
 
 bool DienMatTroi::operator>(const DienMatTroi& other) const {
+    if(this -> tinhDoanhThu() == other.tinhDoanhThu()){
+        return this->congSuat > other.congSuat;
+    }
     return this->tinhDoanhThu() > other.tinhDoanhThu();
 }
 
-DienMatTroi& DienMatTroi::operator+=(double gioThem) {
-    this->soGio += gioThem;
-    return *this;
+float DienMatTroi::operator+=(float congsuat) {
+    return this->congSuat += congsuat;
 }

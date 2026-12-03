@@ -28,6 +28,7 @@ public:
     int getNamLapDat() const;
     double getGiaDien() const;
     double getSoGio() const;
+    virtual string getLoai() const = 0;
 
     void setMaTram(string ma);
     void setTenTram(string ten);
