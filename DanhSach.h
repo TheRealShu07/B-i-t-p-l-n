@@ -1,6 +1,9 @@
 #ifndef DANHSACH_H
 #define DANHSACH_H
 #include <string>
+#include "DienMatTroi.h"
+#include "DienGio.h"
+#include "HeThongLai.h"
 using namespace std;
 
 template <typename T>
@@ -25,8 +28,45 @@ public:
 
 template <typename T> 
 DanhSach<T>::DanhSach(){
-    ds = nullptr;
-    n = 0;
+    n = 6;
+    ds = new T[n];
+    ds[0] = new DienMatTroi(
+        "MT001", "Dien mat troi Ninh Thuan",
+        "Ninh Thuan", 2022, 2000.0, 8.0,
+        5000.0, 0.85, 10000.0
+    );
+
+    ds[1] = new DienMatTroi(
+        "MT002", "Dien mat troi Binh Duong",
+        "Binh Duong", 2023, 1800.0, 7.0,
+        4000.0, 0.80, 8000.0
+    );
+    
+    ds[2] = new DienGio(
+        "DG001", "Dien gio Bac Lieu",
+        "Bac Lieu", 2021, 1900.0, 10.0,
+        20, 2000.0, "Siemens"
+    );
+
+    ds[3] = new DienGio(
+        "DG002", "Dien gio Binh Thuan",
+        "Binh Thuan", 2022, 1950.0, 9.0,
+        15, 2500.0, "Vestas"
+    );
+    
+    ds[4] = new HeThongLai(
+        "HL001", "He thong lai Quang Tri",
+        "Quang Tri", 2024, 2000.0, 8.0,
+        3000.0, 0.85, 6000.0,
+        10, 1500.0, "Goldwind"
+    );
+
+    ds[5] = new HeThongLai(
+        "HL002", "He thong lai Gia Lai",
+        "Gia Lai", 2023, 1900.0, 7.0,
+        2500.0, 0.80, 5000.0,
+        8, 1800.0, "Vestas"
+    );
 }
 
 template <typename T>
@@ -35,7 +75,7 @@ DanhSach<T>::DanhSach(const DanhSach& other) {
     ds = new T[n];
 
     for (int i = 0; i < n; i++) {
-        ds[i] = other.ds[i]->clone();
+        ds[i] = other.ds[i]->clone();   // tạo bản sao thật
     }
 }
 
