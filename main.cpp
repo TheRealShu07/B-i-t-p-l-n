@@ -171,7 +171,7 @@ void b(){
                 }
                 break;
             case 5:
-                cout << "Chọn loại DienMatTroi/DienGio/HeThongLai: ";
+                cout << "Chon loai DienMatTroi/DienGio/HeThongLai: ";
                 cin >> loai;
                 if(loai != "DienMatTroi" && loai != "DienGio" && loai != "HeThongLai"){
                     cout << "Khong ton tai loai dien " << loai << endl;
@@ -181,7 +181,7 @@ void b(){
                 }
                 break;
             case 6:
-                cout << "Chọn loại DienMatTroi/DienGio/HeThongLai: ";
+                cout << "Chon loai DienMatTroi/DienGio/HeThongLai: ";
                 cin >> loai;
                 if(loai != "DienMatTroi" && loai != "DienGio" && loai != "HeThongLai"){
                     cout << "Khong ton tai loai dien " << loai << endl;
