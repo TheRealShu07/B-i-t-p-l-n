@@ -35,7 +35,7 @@ DanhSach<T>::DanhSach(const DanhSach& other) {
     ds = new T[n];
 
     for (int i = 0; i < n; i++) {
-        ds[i] = other.ds[i]->clone();   // tạo bản sao thật
+        ds[i] = other.ds[i]->clone();
     }
 }
 
