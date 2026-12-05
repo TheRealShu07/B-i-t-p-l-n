@@ -15,6 +15,8 @@ public:
     double tinhDoanhThu() const override;
     void nhap() override;
     void xuat() const override;
+    string getLoai() const override;
+
 };
 
 #endif

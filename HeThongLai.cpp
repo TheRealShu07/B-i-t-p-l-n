@@ -15,6 +15,10 @@ double HeThongLai::tinhDoanhThu() const {
     return DienMatTroi::tinhDoanhThu() + DienGio::tinhDoanhThu() + 10000000;
 }
 
+string HeThongLai::getLoai() const {
+    return "HeThongLai";
+}
+
 void HeThongLai::nhap() {
     cout << "\n=== NHAP THONG TIN HE THONG DIEN LAI ===" << endl;
     NguonDien::nhap();

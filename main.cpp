@@ -3,6 +3,7 @@
 #include "DienMatTroi.h"
 #include "DienGio.h"
 #include "CongTyNangLuong.h"
+#include "HeThongLai.h"
 using namespace std;
 
 void a(){
@@ -142,6 +143,7 @@ void b(){
                         p = new DienGio(); 
                         break;
                     case 3: 
+                        p = new HeThongLai();
                         break;
                     default:
                         cout << "Chon lai!" << endl;
